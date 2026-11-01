@@ -43,3 +43,34 @@
 .project-name {
   font-size: 5rem;   
 }
+.project-solved-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, #7c8fff);
+  margin-bottom: 0.4rem;
+}
+
+.project-solved-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-solved-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.project-solved-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent, #7c8fff);
+  font-weight: 700;
+}

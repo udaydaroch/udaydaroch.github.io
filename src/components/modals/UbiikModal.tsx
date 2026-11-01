@@ -1,5 +1,8 @@
 import ubiikImg from "../../assets/ubiik.png";
 import { ModalCloseButton } from "../../hooks/useModalClose";
+import { experiences } from "../../data/Experience";
+
+const solved = experiences.find((e) => e.id === "ubiik")?.solved ?? [];
 
 const UbiikModal = () => {
   return (
@@ -19,7 +22,7 @@ const UbiikModal = () => {
                 Ubiik Mimomax – Software Engineering Intern
               </h5>
               <p className="text-muted small mb-0">
-                Industrial IoT · Internal tooling · 2024 – 2025
+                Industrial IoT · Internal tooling · Nov 2025 – Feb 2026
               </p>
             </div>
             <ModalCloseButton modalId="ubiikModal" />
@@ -50,6 +53,21 @@ const UbiikModal = () => {
                   numbers), modernising the UI, and improving reliability,
                   security, and operational efficiency.
                 </p>
+              </div>
+            </div>
+
+            {/* Problems solved */}
+            <div className="mb-4">
+              <div className="p-3 p-md-4 rounded-4 border" style={{ background: "rgba(124,143,255,0.06)" }}>
+                <h6 className="fw-semibold mb-3 d-flex align-items-center">
+                  <span className="me-2"><i className="bi bi-patch-check-fill text-primary"></i></span>
+                  Problems I solved
+                </h6>
+                <ul className="small text-muted ps-3 mb-0">
+                  {solved.map((s) => (
+                    <li key={s} className="mb-2">{s}</li>
+                  ))}
+                </ul>
               </div>
             </div>
 

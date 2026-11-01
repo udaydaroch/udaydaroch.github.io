@@ -20,6 +20,8 @@ export interface Project {
   github?: string;
   uni?: boolean;
   image?: string;
+  /** Concrete problems this project solved, shown on the card */
+  solved?: string[];
 }
 
 export const projects: Project[] = [
@@ -62,6 +64,11 @@ export const projects: Project[] = [
       "JWT",
     ],
     image: mimiPrism,
+    solved: [
+      "Split auth, inventory and POS into separate services, each with its own database, so one can be updated without taking the others down",
+      "Handled NZ GST and role-based access (JWT) at checkout",
+      "Turned AWS setup (EKS, RDS, ECR) into repeatable Terraform code with automatic deploys from GitHub Actions",
+    ],
   },
   {
     id: 2,
@@ -83,6 +90,11 @@ export const projects: Project[] = [
       "Zustand",
     ],
     image: speedWash,
+    solved: [
+      "Gave a private client in India one platform to take bookings, manage appointments and edit site content without a developer",
+      "Locked admin tools behind JWT auth and role-based access",
+      "Owned the whole lifecycle and automated delivery: Docker images deployed to Azure Container Apps via GitLab CI/CD",
+    ],
   },
   {
     id: 11,
@@ -101,6 +113,12 @@ export const projects: Project[] = [
       "AWS App Runner",
     ],
     image: tableTap,
+    solved: [
+      "Wi-Fi drops no longer lose orders: an on-device queue holds them and unique IDs stop duplicates when the connection comes back",
+      "Dishes switch off automatically when ingredients run out, so staff can't sell what the kitchen can't make",
+      "Each order goes to the right kitchen station's screen",
+      "Split bills paid through Stripe Connect, with multiple restaurants and roles on one platform",
+    ],
     github: "https://github.com/udaydaroch/tabletap",
   },
   {
@@ -132,6 +150,11 @@ export const projects: Project[] = [
     ],
     uni: true,
     image: csseChatbot,
+    solved: [
+      "Students had to dig through scattered department pages, so I built a BFS scraper to collect them into one searchable source",
+      "Kept answers grounded: BGE-M3 embeddings retrieve the most relevant content before Llama 3 replies, which cuts made-up answers",
+      "Measured answer quality instead of guessing: BERTScore against a reference test set, manual review and a formal user study",
+    ],
   },
   {
     id: 5,

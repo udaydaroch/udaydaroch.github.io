@@ -207,8 +207,9 @@ function InningsCard({ exp, order, side }: { exp: Experience; order: number; sid
         <h3 className="inn-company">{exp.subtitle}</h3>
         <p className="inn-title">{exp.title}</p>
         <p className="inn-blurb">{exp.blurb}</p>
+        {exp.solved && <p className="inn-solved-label">Problems solved</p>}
         <ul className="inn-bullets">
-          {exp.bullets.slice(0, 3).map(b => <li key={b}>{b}</li>)}
+          {(exp.solved ?? exp.bullets).slice(0, 3).map(b => <li key={b}>{b}</li>)}
         </ul>
         <div className="inn-badges">
           {exp.badges.map(b => <span key={b}>{b}</span>)}

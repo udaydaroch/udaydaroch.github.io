@@ -28,6 +28,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           {project.description}
         </p>
 
+        {project.solved && project.solved.length > 0 && (
+          <div className="project-solved mb-3">
+            <div className="project-solved-label">Problems solved</div>
+            <ul className="project-solved-list">
+              {project.solved.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="mb-3">
           {project.tech.map((t) => (
             <span

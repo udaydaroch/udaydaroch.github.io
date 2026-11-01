@@ -17,6 +17,8 @@ export interface Experience {
   period: string;
   badges: string[];
   bullets: string[];
+  /** Concrete problems solved, shown instead of bullets when present */
+  solved?: string[];
   /** Short one-liner used on the home page */
   blurb: string;
   /** Currently at the crease? */
@@ -33,6 +35,12 @@ export const experiences: Experience[] = [
     badges: ["Laravel", "PHP", "Bootstrap 5", "Docker", "SQLite / PostgreSQL"],
     bullets: ["Modernising UI from Bootstrap 3 → 5.", "Building tools to manage SQLite configuration files.", "Extending Laravel modules and reusable API workflows.", "Working across Dockerised SQL data pipelines."],
     blurb: "Industrial IoT. Building out Konfig, the internal tool behind purchase orders and device configs, and dragging its UI from Bootstrap 3 into the present.",
+    solved: [
+      "Purchase orders couldn't be deleted, which blocked production jobs. I found and fixed the bug.",
+      "Logged-out users could see customer purchase order data. I closed the auth gap.",
+      "Wrong configs could reach Tait unnoticed. I added a check step to download and review them as CSV or .db before sending.",
+      "Radio database files were hard to inspect. I built an in-browser viewer that shows each radio's files, table variables and template values side by side.",
+    ],
     glow: "#7c8fff",
   },
   {
@@ -41,6 +49,11 @@ export const experiences: Experience[] = [
     badges: ["Vue.js", "REST APIs", "Service Workers", "SQL", "Scala"],
     bullets: ["Optimised batch queries for GPS tracking.", "Integrated backend APIs for smoother flows.", "Implemented offline mode through service workers.", "Fixed UI bugs and improved critical UX paths."],
     blurb: "GPS fleet tracking. Sped up batch queries, wired in backend APIs and shipped an offline mode on service workers.",
+    solved: [
+      "The app took 16s to load. I profiled the network, removed an N+1 GraphQL pattern and over-fetched data, and got it down to 5s.",
+      "Maps went blank when the connection dropped. Service workers now cache pages, data and map tiles, then refresh to live data on reconnect.",
+      "The Fuel Saver API had a rate limit. I validated rego numbers before lookups and paced batch queries to stay under it.",
+    ],
     glow: "#5cc8ff",
   },
   {

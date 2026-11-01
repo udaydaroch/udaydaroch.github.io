@@ -365,7 +365,11 @@
   max-height: 0; opacity: 0; overflow: hidden;
   transition: max-height .5s ease, opacity .4s ease, margin .4s ease;
 }
-.inn-card:hover .inn-bullets, .inn-card:focus-visible .inn-bullets { max-height: 200px; opacity: 1; }
+.inn-card:hover .inn-bullets, .inn-card:focus-visible .inn-bullets { max-height: 360px; opacity: 1; }
+.inn-solved-label {
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--glow); margin: 0 0 6px; position: relative;
+}
 .inn-bullets li { font-size: 0.82rem; color: var(--text-secondary); padding-left: 18px; position: relative; }
 .inn-bullets li::before {
   content: ""; position: absolute; left: 0; top: 0.5em; width: 8px; height: 8px; border-radius: 50%;
@@ -443,7 +447,7 @@
   .inn-row.is-in .inn-card { translate: 0 0; }
   .inn-node { grid-column: 1; }
   .inn-node span { width: 38px; height: 38px; font-size: 1.1rem; }
-  .inn-bullets { max-height: 200px; opacity: 1; }
+  .inn-bullets { max-height: 360px; opacity: 1; }
 }
 @media (max-width: 575px) {
   .road-label { padding: 5px 8px; }

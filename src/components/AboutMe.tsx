@@ -136,9 +136,16 @@ const ExperienceCard = ({exp,index}:{exp:Experience;index:number}) => {
           <div className="d-flex flex-wrap gap-1 mb-3">
             {exp.badges.map(b=><span key={b} className="mono-badge">{b}</span>)}
           </div>
-          <ul style={{fontSize:"0.77rem",color:"var(--text-secondary)",paddingLeft:"1.1rem",margin:0,marginTop:"auto"}}>
-            {exp.bullets.map(b=><li key={b}>{b}</li>)}
-          </ul>
+          <div style={{marginTop:"auto"}}>
+            {exp.solved && (
+              <p style={{fontFamily:"var(--font-mono)",fontSize:"0.64rem",letterSpacing:"0.1em",textTransform:"uppercase",color:"var(--accent)",margin:"0 0 0.35rem"}}>
+                Problems solved
+              </p>
+            )}
+            <ul style={{fontSize:"0.77rem",color:"var(--text-secondary)",paddingLeft:"1.1rem",margin:0}}>
+              {(exp.solved ?? exp.bullets).map(b=><li key={b}>{b}</li>)}
+            </ul>
+          </div>
         </div>
       </button>
     </div>
