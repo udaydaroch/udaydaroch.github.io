@@ -10,6 +10,7 @@ import speedWash from "../assets/SpeedWash.png";
 import mimiPrism from "../assets/prism.png";
 import KiwiSpend from "../assets/KiwiSpend.png";
 import tableTap from "../assets/tabletap.png";
+import rateLimit from "../assets/ratelimit.png";
 
 export interface Project {
   id: number;
@@ -25,6 +26,30 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 12,
+    title: "Rate Limit Lab",
+    description:
+      "A rate-limited banking API for a pretend bank (fake money). Developers get an API key to check balances, move money and pay people, with four rate limiting algorithms each guarding the part of the bank it suits best. A live dashboard gives each algorithm its own meter, and every request shows up as allowed, queued or blocked.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Lua",
+      "Vercel",
+      "REST API",
+    ],
+    image: rateLimit,
+    solved: [
+      "Matched each limiter to its job: token bucket (burst of 10, refills 2/s) for app requests, leaky bucket sending payroll at a steady 1/s, fixed window for the 1,000/day billing quota",
+      "Sliding window caps transfers at 5 per account per 60 seconds, so a hacked account can't be drained and there's no reset moment to game",
+      "Limits hold across every server instance: each algorithm is a Strategy class running as an atomic Redis Lua script",
+      "Idempotency keys so a retried transfer never pays twice, plus hashed API keys, usage metering and cursor pagination",
+    ],
+    github: "https://github.com/udaydaroch/rateLimitProject",
+    link: "https://rate-limit-project.vercel.app/dashboard",
+  },
   {
     id: 0,
     title: "KiwiSpend",
