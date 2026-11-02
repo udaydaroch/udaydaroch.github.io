@@ -50,7 +50,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           ))}
         </div>
 
-        <div className="mt-auto d-flex gap-2">
+        <div className="mt-auto d-flex flex-wrap gap-2">
           {project.github && (
             <a
               href={project.github}
@@ -61,6 +61,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
               GitHub
             </a>
           )}
+          {project.repos?.map((r) => (
+            <a
+              key={r.url}
+              href={r.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-sm btn-outline-dark flex-grow-1"
+            >
+              {r.label}
+            </a>
+          ))}
           {project.link && (
             <a
               href={project.link}

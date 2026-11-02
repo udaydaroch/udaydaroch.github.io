@@ -11,6 +11,7 @@ import mimiPrism from "../assets/prism.png";
 import KiwiSpend from "../assets/KiwiSpend.png";
 import tableTap from "../assets/tabletap.png";
 import rateLimit from "../assets/ratelimit.png";
+import chores from "../assets/chores.png";
 
 export interface Project {
   id: number;
@@ -19,6 +20,8 @@ export interface Project {
   tech: string[];
   link?: string;
   github?: string;
+  /** Separate repos (e.g. frontend/backend), each shown as its own button */
+  repos?: { label: string; url: string }[];
   uni?: boolean;
   image?: string;
   /** Concrete problems this project solved, shown on the card */
@@ -51,6 +54,35 @@ export const projects: Project[] = [
     link: "https://rate-limit-project.vercel.app/dashboard",
   },
   {
+    id: 13,
+    title: "Home Chores",
+    description:
+      "A household chore tracker for up to four housemates. Add chores with repeat schedules, browse any day, tick them off and see who did what, with push notifications when chores are added or completed. Installable as a mobile PWA.",
+    tech: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "NeonDB",
+      "JWT",
+      "Web Push",
+      "PWA",
+      "Vercel",
+    ],
+    image: chores,
+    solved: [
+      "Repeat options (just today, every day or specific weekdays) so recurring chores don't have to be re-added",
+      "Push notifications tell housemates the moment a chore is added or completed",
+      "Household size capped at 4 accounts, enforced by the backend rather than the UI",
+    ],
+    repos: [
+      { label: "Frontend", url: "https://github.com/udaydaroch/chores-frontend" },
+      { label: "Backend", url: "https://github.com/udaydaroch/chores-backend" },
+    ],
+    link: "https://chores-frontend.vercel.app",
+  },
+  {
     id: 0,
     title: "KiwiSpend",
     description:
@@ -66,6 +98,17 @@ export const projects: Project[] = [
       "REST API",
     ],
     image: KiwiSpend,
+    solved: [
+      "Shows at a glance how much of this week's income is already spent, with a bar that turns amber at 70% and red at 90%",
+      "Warns you before you blow the budget: alerts at 70%, 90% and over budget, plus push notifications to your phone",
+      "Breaks spending down by category, so it's obvious where the money actually goes each week",
+      "Weekly PDF and CSV reports plus an 8-week overview, so you can compare weeks without a spreadsheet",
+    ],
+    repos: [
+      { label: "Frontend", url: "https://github.com/udaydaroch/kiwispend-frontend" },
+      { label: "Backend", url: "https://github.com/udaydaroch/kiwispend-backend" },
+    ],
+    link: "https://kiwispend-frontend.vercel.app",
   },
   {
     id: 1,
