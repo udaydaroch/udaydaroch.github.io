@@ -34,7 +34,7 @@ export const projects: Project[] = [
     id: 14,
     title: "Machine Learner",
     description:
-      "A genetic algorithm that learns live, one attempt at a time, to hit a six in cricket, sink a basketball shot and throw a bullseye in darts. Each attempt is a genome of genes (for cricket: where the bat meets the ball, bat line and height, face loft, shot direction and power) that runs through a physics simulation with gravity and air drag, then gets scored by how close it came. It's a steady-state, elitist GA: a new attempt replaces the weakest in the population only if it scores higher, and children are bred with tournament selection, uniform and blend crossover and Gaussian mutation. The mutation size adapts using the 1/5th success rule, exploring more when children keep beating their parents and fine-tuning when they don't, and random immigrants are injected when learning stalls. About half the children are \"coached\" by a sport-specific strategy that reads what went wrong on the parent's attempt (short or long, launch angle, direction) and nudges the genes the right way. You can switch that off to compare against a pure GA, and change the conditions (bowling speed, shooting distance, hand wobble) to watch it adapt.",
+      "A genetic algorithm that learns live, attempt by attempt, to hit a six in cricket, sink a basketball shot and throw a bullseye in darts. Each attempt is a set of genes run through a physics simulation and scored on how close it came. The best attempts are bred with tournament selection, crossover and Gaussian mutation, and about half are \"coached\" by a sport-specific strategy that nudges the genes based on what went wrong last time.",
     tech: [
       "JavaScript",
       "Genetic Algorithms",
