@@ -68,6 +68,23 @@ const SplitWord = ({ word, delay }: { word: string; delay: number }) => (
 );
 
 function Hero() {
+  const onStagePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    event.currentTarget.style.setProperty("--stage-tilt-x", `${(0.5 - y) * 3}deg`);
+    event.currentTarget.style.setProperty("--stage-tilt-y", `${(x - 0.5) * 4}deg`);
+    event.currentTarget.style.setProperty("--stage-light-x", `${x * 100}%`);
+    event.currentTarget.style.setProperty("--stage-light-y", `${y * 100}%`);
+  };
+  const onStagePointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty("--stage-tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--stage-tilt-y", "0deg");
+    event.currentTarget.style.setProperty("--stage-light-x", "50%");
+    event.currentTarget.style.setProperty("--stage-light-y", "50%");
+  };
+
   return (
     <section className="hero">
       <div className="hero-copy">
@@ -94,11 +111,11 @@ function Hero() {
       </div>
 
       <div className="hero-road">
-        <div className="hero-stage">
+        <div className="hero-stage" onPointerMove={onStagePointerMove} onPointerLeave={onStagePointerLeave}>
           <div className="hero-stage-aura" aria-hidden />
           <div className="hero-stage-header">
-            <span><i className="bi bi-record-circle" /> INTERACTIVE FIELD NOTES</span>
-            <span className="hero-stage-live"><i /> WORLD 01 / LIVE</span>
+            <span><i className="bi bi-record-circle" /> A SHORT FILM IN FOUR STATIONS</span>
+            <span className="hero-stage-live"><i /> TAKE 01 / LIVE</span>
           </div>
           <div className="hero-stage-orbit" aria-hidden>
             <span className="hero-orbit-ball" />
@@ -107,7 +124,7 @@ function Hero() {
         <RoadScene />
           <div className="hero-stage-caption">
             <span className="hero-caption-mark">01</span>
-            <span className="hero-caption-copy"><b>One person. A few plot twists.</b><small>Move around. Find your station.</small></span>
+            <span className="hero-caption-copy"><b>Every scene, another side of me.</b><small>Pick a station. See what happens.</small></span>
             <i className="bi bi-crosshair2 hero-caption-icon" aria-hidden />
           </div>
         </div>

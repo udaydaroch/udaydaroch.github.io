@@ -410,6 +410,7 @@ export default function RoadScene() {
 
     // ── State machine ────────────────────────────────────────────────────────
     const pos = new THREE.Vector2(-0.5, 0.6);
+    let runLift = 0;
     let rotY = 0;
     type Phase = "free" | "pickup" | "active" | "putdown";
     let phase: Phase = "free";
@@ -496,11 +497,11 @@ export default function RoadScene() {
           const sp = Math.sin(runPhase), amp = len > 0.6 ? 1 : 0.55;
           target = {
             ...zeroPose(),
-            legLx: -sp * 0.85 * amp, legRx: sp * 0.85 * amp,
-            kneeL: Math.max(0, sp) * 1.3 * amp + 0.15, kneeR: Math.max(0, -sp) * 1.3 * amp + 0.15,
-            armLx: sp * 0.8 * amp, armRx: -sp * 0.8 * amp, armLz: 0.08, armRz: -0.08,
-            elbowL: -1.3, elbowR: -1.3, torsoX: 0.18 * amp, torsoY: sp * 0.12,
-            hipsY: Math.abs(Math.cos(runPhase)) * 0.07 - 0.03,
+            legLx: -sp * 0.95 * amp, legRx: sp * 0.95 * amp,
+            kneeL: Math.max(0, sp) * 1.45 * amp + 0.15, kneeR: Math.max(0, -sp) * 1.45 * amp + 0.15,
+            armLx: sp * 0.85 * amp, armRx: -sp * 0.85 * amp, armLz: 0.08, armRz: -0.08,
+            elbowL: -1.3, elbowR: -1.3, torsoX: 0.16 * amp, torsoY: sp * 0.12,
+            hipsY: -Math.abs(sp) * 0.02,
           };
         } else {
           // idle: breathe and watch the cursor
@@ -583,7 +584,9 @@ export default function RoadScene() {
       const k = 1 - Math.exp(-dt * (moving ? 18 : 12));
       for (const key of POSE_KEYS) pose[key] += (target[key] - pose[key]) * k;
       applyPose(pose);
-      root.position.set(pos.x, 0, pos.y);
+      const runLiftTarget = moving && !reduceMotion ? Math.sin(runPhase) ** 2 * 0.12 : 0;
+      runLift = THREE.MathUtils.lerp(runLift, runLiftTarget, 1 - Math.exp(-dt * 20));
+      root.position.set(pos.x, runLift, pos.y);
       root.rotation.y = rotY;
       // blink
       const blink = (elapsed % 3.7) < 0.12 ? 0.15 : 1;
