@@ -71,30 +71,49 @@ function Hero() {
   return (
     <section className="hero">
       <div className="hero-copy">
-        <p className="hero-eyebrow"><span className="dot-live" />Software Engineer · Christchurch, NZ</p>
+        <p className="hero-eyebrow"><span className="dot-live" />SOFTWARE ENGINEER <span className="hero-eyebrow-divider">/</span> CHRISTCHURCH, NZ</p>
         <h1 className="hero-name">
           <SplitWord word="UDAY" delay={150} />
           <SplitWord word="DAROCH" delay={380} />
         </h1>
-        <p className="hero-role">I'm a <TypedRole /></p>
+        <p className="hero-manifesto">I build things that make<br />complex feel <span>simple.</span></p>
+        <p className="hero-role"><span className="hero-role-prefix">CURRENTLY</span><TypedRole /></p>
+        <p className="hero-intro">Software, experiments, and the occasional cover drive. A little bit of everything, built with intent.</p>
         <div className="hero-ctas">
           <a href="#innings" className="cta-primary" onClick={e => { e.preventDefault(); document.getElementById("innings")?.scrollIntoView({ behavior: "smooth" }); }}>
-            <span>See my experience</span><i className="bi bi-arrow-down" />
+            <span>Explore my innings</span><i className="bi bi-arrow-down-right" />
           </a>
           <a href="https://linkedin.com/in/uday-daroch-152a51280" target="_blank" rel="noopener noreferrer" className="cta-ghost">
-            <i className="bi bi-linkedin" /> LinkedIn
+            LinkedIn <i className="bi bi-arrow-up-right" />
           </a>
-          <a href="https://github.com/udaydaroch" target="_blank" rel="noopener noreferrer" className="cta-ghost">
-            <i className="bi bi-github" /> GitHub
-          </a>
+        </div>
+        <div className="hero-footnote">
+          <span className="hero-footnote-line" /> FULL-STACK <b>·</b> AI <b>·</b> BUILT TO SHIP
+          <a href="https://github.com/udaydaroch" target="_blank" rel="noopener noreferrer" className="hero-github-link" aria-label="GitHub"><i className="bi bi-github" /></a>
         </div>
       </div>
 
       <div className="hero-road">
+        <div className="hero-stage">
+          <div className="hero-stage-aura" aria-hidden />
+          <div className="hero-stage-header">
+            <span><i className="bi bi-record-circle" /> INTERACTIVE FIELD NOTES</span>
+            <span className="hero-stage-live"><i /> WORLD 01 / LIVE</span>
+          </div>
+          <div className="hero-stage-orbit" aria-hidden>
+            <span className="hero-orbit-ball" />
+          </div>
+          <div className="hero-stage-index" aria-hidden>UD<span>—</span>01</div>
         <RoadScene />
+          <div className="hero-stage-caption">
+            <span className="hero-caption-mark">01</span>
+            <span className="hero-caption-copy"><b>One person. A few plot twists.</b><small>Move around. Find your station.</small></span>
+            <i className="bi bi-crosshair2 hero-caption-icon" aria-hidden />
+          </div>
+        </div>
         <p className="road-hint">
-          <span className="hint-mouse"><i className="bi bi-cursor" /> Move your cursor and he'll run to it. Stop on a station to see what he gets up to.</span>
-          <span className="hint-touch"><i className="bi bi-hand-index" /> Tap a station and he'll run over to it.</span>
+          <span className="hint-mouse"><i className="bi bi-cursor" /> MOVE YOUR CURSOR. SEE WHAT HAPPENS.</span>
+          <span className="hint-touch"><i className="bi bi-hand-index" /> TAP A STATION TO EXPLORE.</span>
         </p>
       </div>
     </section>
