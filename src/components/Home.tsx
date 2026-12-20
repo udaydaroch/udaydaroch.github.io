@@ -368,17 +368,18 @@ function Partnership() {
 
 // ─────────────────────────────────────────────────────────────────────────────
 const Home = () => (
-  <div className="home">
-    <div className="home-grid-bg" aria-hidden />
-    <Hero />
-    <Ticker />
-    <Scorecard />
-    <Innings />
-    <Highlights />
-    <Partnership />
-    {/* Modals live outside the z-indexed sections so they sit above the backdrop */}
+  <>
+    <div className="home">
+      <div className="home-grid-bg" aria-hidden />
+      <Hero />
+      <Ticker />
+      <Scorecard />
+      <Innings />
+      <Highlights />
+      <Partnership />
+    </div>
     <JobModals />
-  </div>
+  </>
 );
 
 export default Home;
