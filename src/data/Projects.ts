@@ -13,6 +13,7 @@ import tableTap from "../assets/tabletap.png";
 import rateLimit from "../assets/ratelimit.png";
 import chores from "../assets/chores.png";
 import machineLearner from "../assets/machinelearner.png";
+import hypothesisExplorer from "../assets/hypothesis-explorer.png";
 
 export interface Project {
   id: number;
@@ -30,6 +31,29 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 15,
+    title: "Hypothesis Explorer",
+    description:
+      "An interactive visualiser for the fundamentals of machine learning, built around one idea: learning is choosing a function. Three labs cover linear regression, decision trees and generalisation, so you can change a parameter and see what the maths does straight away.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "SVG / Canvas",
+      "KaTeX",
+      "Vitest",
+    ],
+    image: hypothesisExplorer,
+    solved: [
+      "Makes gradient descent visible: the fitted line and its path across the loss surface move together, including when the learning rate is too high and it diverges",
+      "Replays decision tree construction split by split, showing the impurity reduction for every candidate threshold",
+      "Shows overfitting as it happens, with training and test error plotted against model complexity",
+      "Every algorithm is written from scratch with no ML libraries, with unit tests checking the maths",
+    ],
+    github: "https://github.com/udaydaroch/MachineLearning",
+    link: "https://hypothesis-explorer.vercel.app/",
+  },
   {
     id: 14,
     title: "Machine Learner",
